@@ -2,19 +2,105 @@ media:
   input: public
   output: /
 content:
-  - name: blog
-    label: Blog
-    type: collection
-    path: src/content/blog
-    filename: "{primary}.md"
-    fields:
-      - name: title
-        type: string
-      - name: description
-        type: text
-      - name: pubDate
-        type: string
-      - name: heroImage
-        type: image
-      - name: body
-        type: rich-text
+- name: home
+  label: Home Page
+  type: file
+  path: src/data/home.json
+  fields:
+  - name: heading
+    label: Welcome heading
+    type: string
+  - name: shopIntro
+    label: Text before Etsy link
+    type: string
+  - name: shopLinkText
+    label: Etsy link text
+    type: string
+  - name: shopSuffix
+    label: Text after Etsy link
+    type: string
+  - name: socialIntro
+    label: Text before Pinterest link
+    type: string
+  - name: socialLinkText
+    label: Pinterest link text
+    type: string
+  - name: image
+    label: Main image
+    type: image
+  - name: imageAlt
+    label: Image description
+    type: string
+- name: links
+  label: Shop & Social Links
+  type: file
+  path: src/data/links.json
+  fields:
+  - name: etsy
+    label: Etsy URL
+    type: string
+  - name: pinterest
+    label: Pinterest URL
+    type: string
+  - name: facebook
+    label: Facebook URL
+    type: string
+- name: about
+  label: About Us
+  type: file
+  path: src/data/about.json
+  fields:
+  - name: title
+    label: Page title
+    type: string
+  - name: description
+    label: SEO description
+    type: text
+  - name: pubDate
+    label: Publication date
+    type: string
+  - name: heroImage
+    label: Featured image
+    type: image
+  - name: paragraphs
+    label: Paragraphs
+    type: text
+    list: true
+- name: blog
+  label: Blog
+  type: collection
+  path: src/content/blog
+  filename: '{primary}.md'
+  fields:
+  - name: title
+    type: string
+  - name: description
+    type: text
+  - name: pubDate
+    type: string
+  - name: updatedDate
+    type: string
+  - name: heroImage
+    type: image
+  - name: body
+    type: rich-text
+- name: settings
+  label: Website Settings
+  type: file
+  path: src/data/settings.json
+  fields:
+  - name: title
+    label: Business name
+    type: string
+  - name: description
+    label: SEO description
+    type: text
+  - name: copyright
+    label: Copyright text
+    type: string
+  - name: showAbout
+    label: Show About navigation
+    type: boolean
+  - name: showBlog
+    label: Show Blog navigation
+    type: boolean
