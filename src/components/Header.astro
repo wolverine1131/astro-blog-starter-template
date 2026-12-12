@@ -9,9 +9,10 @@ import { SITE_TITLE } from '../consts';
 	<nav>
 		<h2><a href="/">{SITE_TITLE}</a></h2>
 		<div class="internal-links">
-			<HeaderLink href="/">Home</HeaderLink>
-{settings.showBlog && <HeaderLink href="/blog">Blog</HeaderLink>}
-			{settings.showAbout && <HeaderLink href="/about">About</HeaderLink>}
+    		<HeaderLink href="/">Home</HeaderLink>
+    		<a href={links.etsy} target="_blank" rel="noopener noreferrer">Shop</a>
+    		{settings.showAbout && <HeaderLink href="/about">About Us</HeaderLink>}
+    		{settings.showBlog && <HeaderLink href="/blog">Blog</HeaderLink>}
 		</div>
 		<div class="social-links">
 			<a href={links.pinterest} target="_blank">
