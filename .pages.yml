@@ -1,0 +1,20 @@
+media:
+  input: public
+  output: /
+content:
+  - name: blog
+    label: Blog
+    type: collection
+    path: src/content/blog
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        type: string
+      - name: description
+        type: text
+      - name: pubDate
+        type: string
+      - name: heroImage
+        type: image
+      - name: body
+        type: rich-text
