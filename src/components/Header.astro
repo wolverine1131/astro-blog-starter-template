@@ -1,4 +1,6 @@
 ---
+import links from '../data/links.json';
+import settings from '../data/settings.json';
 import HeaderLink from './HeaderLink.astro';
 import { SITE_TITLE } from '../consts';
 ---
@@ -8,13 +10,11 @@ import { SITE_TITLE } from '../consts';
 		<h2><a href="/">{SITE_TITLE}</a></h2>
 		<div class="internal-links">
 			<HeaderLink href="/">Home</HeaderLink>
-<!--
-			<HeaderLink href="/blog">Blog</HeaderLink>
-			<HeaderLink href="/about">About</HeaderLink>
--->
+{settings.showBlog && <HeaderLink href="/blog">Blog</HeaderLink>}
+			{settings.showAbout && <HeaderLink href="/about">About</HeaderLink>}
 		</div>
 		<div class="social-links">
-			<a href="https://www.pinterest.com/bittssaltywhiskers" target="_blank">
+			<a href={links.pinterest} target="_blank">
 				<span class="sr-only">Check out Bitt on Pinterest!</span>
 				<svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32"
 					><path 
@@ -23,8 +23,8 @@ import { SITE_TITLE } from '../consts';
 					></path></svg
 				>
 			</a>
-			<a href="https://www.facebook.com/profile.php?id=61590757383902" target="_blank">
-				<span class="sr-only">Follow Astro on Facebook</span>
+			<a href={links.facebook} target="_blank">
+				<span class="sr-only">Follow Bitt on Facebook</span>
 				<svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32"
 					><path 
 						fill="currentColor"

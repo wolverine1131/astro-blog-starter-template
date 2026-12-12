@@ -1,11 +1,13 @@
 ---
+import links from '../data/links.json';
+import settings from '../data/settings.json';
 const today = new Date();
 ---
 
 <footer>
-	&copy; {today.getFullYear()} Bitt's Salty Whiskers. All rights reserved.
+	&copy; {today.getFullYear()} {settings.copyright}
 	<div class="social-links">
-		<a href="https://www.pinterest.com/bittssaltywhiskers" target="_blank">
+		<a href={links.pinterest} target="_blank">
 			<span class="sr-only">Check out Bitt on Pinterest!</span>
 			<svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32"
 				><path 
@@ -14,7 +16,7 @@ const today = new Date();
 				></path></svg
 			>
 		</a>
-		<a href="https://www.facebook.com/profile.php?id=61590757383902" target="_blank">
+		<a href={links.facebook} target="_blank">
 			<span class="sr-only">Follow Bitt on Facebook</span>
 			<svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/facebook"
 				><path

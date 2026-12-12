@@ -1,4 +1,6 @@
 ---
+import home from '../data/home.json';
+import links from '../data/links.json';
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -13,14 +15,10 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 	<body>
 		<Header />
 		<main>
-			<h1>Welcome to Bitt's Salty Whiskers!</h1>
-			<p>
-				We have many exciting products for you on our <a href="https://www.etsy.com/shop/BittsSaltyWhiskersFL?ref=shop-header-name&listing_id=4529957694&from_page=listing">Etsy site</a> site.
-			</p>
-			<p>
-				Check out our <a href="https://www.pinterest.com/bittssaltywhiskers">Pinterest site for ideas!</a>
-			</p>
-			<img src="Bittlogo.jpg" alt="Bitt's Salty Whiskers - Color Me Surprised">
+			<h1>{home.heading}</h1>
+			<p>{home.shopIntro}<a href={links.etsy}>{home.shopLinkText}</a>{home.shopSuffix}</p>
+			<p>{home.socialIntro}<a href={links.pinterest}>{home.socialLinkText}</a></p>
+			<img src={home.image} alt={home.imageAlt}>
 <!--
 			<p>Here are a few ideas on how to get started with the template:</p>
 			<ul>
